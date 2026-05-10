@@ -37,35 +37,34 @@ sheet = client.open("Love_sandwiches").sheet1
 
 # data = sheet.get_all_records()
 # print(data)
-  
+
 def getuserData():
     """
     In this section, user provide the data for storing
       in the google sheets. 
     """
-    print("Please Enter the Dataset")
+    print("Please Enter the Sales Dataset")
     print("You need to input six whole numbers")
-    correct-data= False
+    
+  
+    input_data = input("Enter the data : ")
+    input_data = input_data.split(",")
+    data_length=len(input_data)
+    validate_Data(input_data)
+        
 
-    while : 
-        input_data = input("Enter the data : ")
-        input_data = input_data.split(",")
-        data_length=len(input_data)
-        getuserData()
-        if correct_data:
-            break
-
+def validate_Data(input_data):
+    """
+    In this section we will check whether the dataset 
+    has correct and valid data or not.
+    """
+    
     try:
         [int(values) for values in input_data]
         if len(input_data)!=6:
-             print(f"You have submitted {data_length} data, You need to submit six data")
-             correct-data = False
-             return correct-data
-        else :
-            print("your data fetched sucessfully!")
-            correct-data = True
-            return correct-data
+             raise ValueError(f"You need to provide six numbers, You provided{len(input_data)}")
     except ValueError as e:
-        print(f'Submit correct type of data.')
-        correct-data = False
-        return correct-data 
+        print(f"Invalid data {e}, Please try again later! ")
+        
+
+getuserData()
