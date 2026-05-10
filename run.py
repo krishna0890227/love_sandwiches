@@ -43,14 +43,16 @@ def getuserData():
     In this section, user provide the data for storing
       in the google sheets. 
     """
-    print("Please Enter the Sales Dataset")
-    print("You need to input six whole numbers")
-    
-  
-    input_data = input("Enter the data : ")
-    input_data = input_data.split(",")
-    data_length=len(input_data)
-    validate_Data(input_data)
+    while True:
+        print("Please Enter the Sales Dataset")
+        print("You need to input six whole numbers")
+        input_data = input("Enter the data : ")
+        input_data = input_data.split(",")
+        data_length=len(input_data)
+        if validate_Data(input_data):
+            print("Data is valid")
+            break
+
         
 
 def validate_Data(input_data):
@@ -62,9 +64,10 @@ def validate_Data(input_data):
     try:
         [int(values) for values in input_data]
         if len(input_data)!=6:
-             raise ValueError(f"You need to provide six numbers, You provided{len(input_data)}")
+             raise ValueError(f"You need to provide six numbers, You provided {len(input_data)}")
     except ValueError as e:
         print(f"Invalid data {e}, Please try again later! ")
+        return False
         
-
+    return True
 getuserData()
